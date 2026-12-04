@@ -29,6 +29,11 @@ Desktop version: `python -m pip install -r requirements.txt`, then `python knigh
 Notebook: open `GameTree_Analyzer_Minimax_AlphaBeta.ipynb` in Jupyter and install dependencies required by the notebook. Outputs have been cleared in this distribution.
 
 ## Verification and benchmark
+
+[![Engine verification](https://github.com/JVP11/knights-vs-dragon/actions/workflows/verify.yml/badge.svg)](https://github.com/JVP11/knights-vs-dragon/actions/workflows/verify.yml)
+
+[Reviewed archive import](https://github.com/JVP11/knights-vs-dragon/actions/runs/47271996938) passed engine tests and Python syntax verification. Depth five: 1,449 Minimax nodes versus 141 Alpha-Beta nodes at the same score (90.3% fewer on this position).
+
 ```bash
 node --test tests/engine.test.js
 node tests/benchmark.js
