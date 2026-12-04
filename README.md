@@ -4,7 +4,20 @@
 
 An educational asymmetric strategy game with Minimax, Alpha-Beta pruning, move ordering, a browser interface, Pygame desktop version and Jupyter analysis notebook.
 
-> Repository staging: the original source, captured screenshots and reproducible tests are in the prepared local distribution; their full upload is pending.
+> The original JavaScript search engine and its tests are published. Full browser UI, desktop game, notebook and captured screenshots remain in the prepared distribution.
+
+[![Verify engine](https://github.com/JVP11/knights-vs-dragon/actions/workflows/verify.yml/badge.svg)](https://github.com/JVP11/knights-vs-dragon/actions/workflows/verify.yml)
+
+## Run the published engine
+
+With Node.js 22 or newer:
+
+```bash
+node --test tests/engine.test.js
+node tests/benchmark.js
+```
+
+These commands reproduce the core algorithm checks without the browser interface.
 
 ## System architecture
 
@@ -34,6 +47,6 @@ Both Alpha-Beta variants visited 90.3% fewer nodes than Minimax on this position
 
 ## Verification scope
 
-The JavaScript search engine was tested and actual browser gameplay was captured locally. Full source and screenshot publication is pending; the desktop implementation has not been comprehensively validated.
+The JavaScript search engine was tested and actual browser gameplay was captured locally. Full application UI and screenshot publication is pending; the desktop implementation has not been comprehensively validated.
 
 [Engineering portfolio](https://github.com/JVP11)
