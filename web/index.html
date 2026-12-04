@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knights vs Dragon - a tale of the Enchanted Forest</title>
+  <meta name="description" content="A fantasy strategy game: lead four knights against a dragon (or be the dragon) against an AI that thinks with Minimax and Alpha-Beta Pruning. An Oracle predicts your chances and warns you of blunders.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%238e2a1c' fill-rule='evenodd' d='M6 45L7 37L1.5 34L9 31.5L5 26L12.5 25L13.5 20L2 9L19 14.5L14 3L25 12C30 12 36 13.5 40 15.5L45.5 18.5L46 21.5L33 23L43.5 26.5L41.5 29C36 30 31 30 27 30C23 33 20.5 39 19.5 45ZM28 18.2L34.5 15L33.2 18.6ZM42.3 18.6a.9.9 0 1 0 .01 0Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <!-- ============================================================ title screen -->
+  <section id="menu" class="screen">
+    <div class="menu-inner">
+      <p class="tagline">A tale of the Enchanted Forest</p>
+      <h1 class="logo">Knights <span>vs</span> Dragon</h1>
+      <p class="intro">Deep in the forest, four knights guard the road to the castle. A dragon stirs in its cave below. Will the knights trap the beast, or will it burn its way to the castle gates?</p>
+
+      <div class="menu-block">
+        <h2>Choose your side</h2>
+        <div class="sides">
+          <button class="side-card" data-side="1">
+            <span class="side-icon"></span>
+            <span class="side-name">The Order of Knights</span>
+            <span class="side-goal">Four knights march forward. Trap the dragon so it cannot move.</span>
+          </button>
+          <button class="side-card" data-side="2">
+            <span class="side-icon"></span>
+            <span class="side-name">The Dragon</span>
+            <span class="side-goal">Fly through the forest. Reach the castle before you are caught.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-block">
+        <h2>Choose your foe</h2>
+        <div id="levels" class="levels"></div>
+      </div>
+
+      <div class="menu-actions">
+        <button id="startBtn" class="btn gold big">Begin the Quest</button>
+        <button id="continueBtn" class="btn big" hidden>Continue saved game</button>
+        <button id="watchBtn" class="btn">Watch the AIs duel</button>
+        <button id="rulesBtn" class="btn">Rules of the Realm</button>
+      </div>
+      <p id="record" class="record"></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ game screen -->
+  <section id="game" class="screen" hidden>
+    <header class="topbar">
+      <button id="menuBtn" class="btn small">Menu</button>
+      <div class="title-small">Knights <span>vs</span> Dragon</div>
+      <div id="levelBadge" class="level-badge"></div>
+      <div class="topbar-right">
+        <button id="soundBtn" class="btn small icon" title="Sound on/off">Sound</button>
+        <button id="rulesBtn2" class="btn small icon" title="Rules">Rules</button>
+      </div>
+    </header>
+
+    <main class="arena">
+      <!-- the Oracle: predictions that help the player -->
+      <aside class="panel oracle">
+        <div class="oracle-head">
+          <div class="wizard" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="15" fill="#d9e1e6" stroke="#2b2118" stroke-width="1.8"/><path d="M15 16q3-6 10-7" fill="none" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round"/><path d="M19 27q5 3 11-1" fill="none" stroke="#8e2a1c" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M13 37h22l3 6H10z" fill="#6b4a2b" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 35h14" stroke="#2b2118" stroke-width="1.8"/></svg></div>
+          <div>
+            <h2>The Oracle</h2>
+            <p class="muted small">Sees six moves into the future</p>
+          </div>
+        </div>
+        <div id="oracleSays" class="speech">...</div>
+        <button id="askOracle" class="btn gold wide">Ask the Oracle</button>
+
+        <h3>Fate of the Realm</h3>
+        <div class="fate">
+          <div class="fate-labels"><span>Knights <b id="fateK">50%</b></span><span><b id="fateD">50%</b> Dragon</span></div>
+          <div class="fate-bar"><div id="fateFill" class="fate-fill"></div><div class="fate-mid"></div></div>
+          <svg id="fateChart" class="fate-chart" viewBox="0 0 260 70" preserveAspectRatio="none" aria-label="Knights' chance of winning over the game"></svg>
+        </div>
+
+        <h3>Oracle's gifts</h3>
+        <label class="toggle"><input type="checkbox" id="optStrength"><span></span>Show the strength of each move</label>
+        <label class="toggle"><input type="checkbox" id="optWarn"><span></span>Warn me before a blunder</label>
+        <div class="legend-q">
+          <span><i class="q best"></i>best</span><span><i class="q good"></i>good</span>
+          <span><i class="q dubious"></i>risky</span><span><i class="q blunder"></i>blunder</span>
+        </div>
+      </aside>
+
+      <!-- the board -->
+      <section class="panel board-panel">
+        <div id="banner" class="banner">Loading...</div>
+        <div class="frame">
+          <canvas id="board" aria-label="Game board. Click a piece, then a marked square."></canvas>
+        </div>
+        <div class="board-actions">
+          <button id="undoBtn" class="btn">Undo</button>
+          <button id="restartBtn" class="btn">Restart</button>
+          <button id="pauseBtn" class="btn" hidden>Pause</button>
+        </div>
+        <p class="keys">Click a piece, then a marked square · O ask the Oracle · U undo · R restart · Esc menu</p>
+      </section>
+
+      <!-- chronicle and the AI's reasoning -->
+      <aside class="panel right">
+        <h2>Chronicle</h2>
+        <ol id="chronicle" class="chronicle"></ol>
+
+        <details id="arcane" class="arcane" open>
+          <summary>Arcane analysis <span class="muted small">how the AI decided</span></summary>
+          <div class="algo-row">
+            <span class="muted small">The AI casts</span>
+            <div class="seg" id="algoSeg">
+              <button data-value="minimax">Minimax</button>
+              <button data-value="alphabeta">Alpha-Beta</button>
+              <button data-value="ordered">AB + ordering</button>
+            </div>
+          </div>
+          <div id="decision" class="decision"></div>
+          <h3 class="tree-title">Game tree <span class="muted small">first 2 levels · knights = MAX ▲, dragon = MIN ▼</span></h3>
+          <div class="legend">
+            <span><i class="tri up"></i>MAX</span><span><i class="tri down"></i>MIN</span>
+            <span><i class="dash"></i>pruned</span><span><b class="cut">✕</b>cut-off</span><span><i class="path-line"></i>chosen</span>
+          </div>
+          <div class="tree-wrap">
+            <svg id="tree" viewBox="0 0 640 290" role="img" aria-label="Game tree of the AI's last decision"></svg>
+            <div id="tip" class="tip" hidden></div>
+          </div>
+        </details>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ============================================================ dialogs -->
+  <div id="endModal" class="modal" hidden>
+    <div class="modal-card">
+      <div id="endIcon" class="end-icon"></div>
+      <h2 id="endTitle">Victory!</h2>
+      <p id="endText" class="end-text"></p>
+      <div id="endStats" class="end-stats"></div>
+      <div class="modal-actions">
+        <button id="nextLevelBtn" class="btn gold">Next foe</button>
+        <button id="againBtn" class="btn">Play again</button>
+        <button id="endMenuBtn" class="btn">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="modal" hidden>
+    <div class="modal-card rules">
+      <button class="close" data-close="rulesModal" aria-label="Close">✕</button>
+      <h2>Rules of the Realm</h2>
+      <div class="rules-grid">
+        <div><h3>The Dragon</h3><p>Moves first. Flies <b>one square diagonally in any direction</b> along the forest paths. <b>Wins by reaching the castle</b> (the top row).</p></div>
+        <div><h3>The Knights</h3><p>Four knights march <b>one square diagonally forward</b>, away from the castle, and can never go back. <b>They win by trapping the dragon</b> so it has no move.</p></div>
+        <div><h3>The Forest</h3><p>Pieces stand only on the paths; the other squares are trees. A side that cannot move on its turn loses. Knights only advance, so every game ends.</p></div>
+      </div>
+      <h2>The magic behind the AI</h2>
+      <div class="rules-grid">
+        <div><h3>Minimax</h3><p>The AI imagines every sequence of moves a few turns ahead (a <b>game tree</b>). Scores are from the knights' view: knights (MAX) pick the highest, the dragon (MIN) the lowest. Positions at the depth limit are scored by an <b>evaluation function</b>.</p></div>
+        <div><h3>Alpha-Beta Pruning</h3><p>Same answer as Minimax, far less work: once α ≥ β a branch cannot change the decision and is <b>pruned</b>. Trying good moves first (<b>move ordering</b>) prunes even more. Open <i>Arcane analysis</i> to watch it.</p></div>
+        <div><h3>The Oracle</h3><p>Searches 6 moves past each of your options with Alpha-Beta. Its win chances come from a curve fitted to 12,150 positions of 600 AI-vs-AI games, so "70%" really means the knights won about 7 times in 10 from such positions.</p></div>
+      </div>
+      <h2>The foes</h2>
+      <div id="rulesLevels" class="rules-levels"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="scene.js?v=16"></script>
+  <script src="engine.js?v=16"></script>
+  <script src="app.js?v=16"></script>
+</body>
+</html>

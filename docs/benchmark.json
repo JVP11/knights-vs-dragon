@@ -1,0 +1,117 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "position": "initial",
+  "evaluation": "E2",
+  "runs": 5,
+  "results": [
+    {
+      "depth": 2,
+      "algorithm": "minimax",
+      "value": 60,
+      "nodes": 17,
+      "leaves": 14,
+      "cutoffs": 0,
+      "median_ms": 0.08273600000000059
+    },
+    {
+      "depth": 2,
+      "algorithm": "alphabeta",
+      "value": 60,
+      "nodes": 11,
+      "leaves": 8,
+      "cutoffs": 1,
+      "median_ms": 0.02914400000000228
+    },
+    {
+      "depth": 2,
+      "algorithm": "ordered",
+      "value": 60,
+      "nodes": 11,
+      "leaves": 8,
+      "cutoffs": 1,
+      "median_ms": 0.0735410000000023
+    },
+    {
+      "depth": 3,
+      "algorithm": "minimax",
+      "value": 50,
+      "nodes": 73,
+      "leaves": 56,
+      "cutoffs": 0,
+      "median_ms": 0.21612700000000018
+    },
+    {
+      "depth": 3,
+      "algorithm": "alphabeta",
+      "value": 50,
+      "nodes": 25,
+      "leaves": 14,
+      "cutoffs": 7,
+      "median_ms": 0.03091699999999875
+    },
+    {
+      "depth": 3,
+      "algorithm": "ordered",
+      "value": 50,
+      "nodes": 25,
+      "leaves": 14,
+      "cutoffs": 7,
+      "median_ms": 0.04374599999999873
+    },
+    {
+      "depth": 4,
+      "algorithm": "minimax",
+      "value": 50,
+      "nodes": 417,
+      "leaves": 344,
+      "cutoffs": 0,
+      "median_ms": 1.1594729999999984
+    },
+    {
+      "depth": 4,
+      "algorithm": "alphabeta",
+      "value": 50,
+      "nodes": 75,
+      "leaves": 50,
+      "cutoffs": 14,
+      "median_ms": 0.1747349999999983
+    },
+    {
+      "depth": 4,
+      "algorithm": "ordered",
+      "value": 50,
+      "nodes": 75,
+      "leaves": 50,
+      "cutoffs": 14,
+      "median_ms": 0.1819449999999989
+    },
+    {
+      "depth": 5,
+      "algorithm": "minimax",
+      "value": 40,
+      "nodes": 1449,
+      "leaves": 1032,
+      "cutoffs": 0,
+      "median_ms": 2.405366000000001
+    },
+    {
+      "depth": 5,
+      "algorithm": "alphabeta",
+      "value": 40,
+      "nodes": 141,
+      "leaves": 66,
+      "cutoffs": 56,
+      "median_ms": 0.16011199999999803
+    },
+    {
+      "depth": 5,
+      "algorithm": "ordered",
+      "value": 40,
+      "nodes": 141,
+      "leaves": 66,
+      "cutoffs": 56,
+      "median_ms": 0.14975600000000355
+    }
+  ]
+}

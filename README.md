@@ -2,51 +2,43 @@
 
 **Adversarial search · Interactive game-tree analysis · Python & JavaScript**
 
-An educational asymmetric strategy game with Minimax, Alpha-Beta pruning, move ordering, a browser interface, Pygame desktop version and Jupyter analysis notebook.
+An educational strategy game that exposes the decision-making process of Minimax, Alpha-Beta pruning and move ordering. The original project includes an interactive browser game, a Pygame version and a detailed Jupyter notebook.
 
-> The original JavaScript search engine and its tests are published. Full browser UI, desktop game, notebook and captured screenshots remain in the prepared distribution.
+![Actual game running in browser](docs/media/gameplay.png)
 
-[![Verify engine](https://github.com/JVP11/knights-vs-dragon/actions/workflows/verify.yml/badge.svg)](https://github.com/JVP11/knights-vs-dragon/actions/workflows/verify.yml)
+## Engineering highlights
+- 8 × 8 game board, asymmetric legal moves and terminal-state rules.
+- Minimax, Alpha-Beta and ordered Alpha-Beta; three evaluation functions.
+- Background search via Web Worker, interactive game tree, move history and Oracle heuristic estimates.
+- Python desktop implementation and notebook for custom trees and batch analysis.
 
-## Run the published engine
+## Architecture
+![System architecture](docs/media/architecture.svg)
 
-With Node.js 22 or newer:
+## Search workflow
+![Search workflow](docs/media/search-flow.svg)
 
+## Run locally
+```bash
+python -m http.server 8000
+```
+Open `http://localhost:8000/web/`. The browser game has no backend dependency. External font requests can fall back to system fonts.
+
+Desktop version: `python -m pip install -r requirements.txt`, then `python knights_dragon_game.py`.
+
+Notebook: open `GameTree_Analyzer_Minimax_AlphaBeta.ipynb` in Jupyter and install dependencies required by the notebook. Outputs have been cleared in this distribution.
+
+## Verification and benchmark
 ```bash
 node --test tests/engine.test.js
 node tests/benchmark.js
 ```
+See [recorded benchmark](docs/benchmark.json) for a local run. Times depend on the machine; the deterministic node counts are more useful for comparison. This tests the JavaScript engine, not the entire Python desktop program. Oracle probability estimates have not been independently calibrated in this review.
 
-These commands reproduce the core algorithm checks without the browser interface.
+## Screenshots
+![Actual menu rendered from original code](docs/media/menu.png)
 
-## System architecture
+Screenshots were captured from the original browser code using headless Chromium with local assets inlined and external fonts omitted. The game was started in AI-versus-AI mode.
 
-```mermaid
-flowchart TD
-    UI[Browser game interface] --> C[Application controller]
-    C --> R[Game state and legal moves]
-    C --> W[Web Worker]
-    W --> E[Adversarial search engine]
-    E --> M[Minimax]
-    E --> A[Alpha-Beta pruning]
-    E --> O[Ordered Alpha-Beta]
-    E --> C
-```
-
-## Recorded local benchmark
-
-Same initial board, evaluation function and depth five:
-
-| Algorithm | Nodes explored |
-| --- | ---: |
-| Minimax | 1449 |
-| Alpha-Beta | 141 |
-| Ordered Alpha-Beta | 141 |
-
-Both Alpha-Beta variants visited 90.3% fewer nodes than Minimax on this position and returned the same evaluation score. These are local test results, not a universal speedup.
-
-## Verification scope
-
-The JavaScript search engine was tested and actual browser gameplay was captured locally. Full application UI and screenshot publication is pending; the desktop implementation has not been comprehensively validated.
-
-[Engineering portfolio](https://github.com/JVP11)
+## Distribution
+Original code preserved; added documentation, screenshots, test suite and CI workflow. The original report, tunnel logs and transient public URL were omitted. Licensing and public-release approval remain with the project owner.
